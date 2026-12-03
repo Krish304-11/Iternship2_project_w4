@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Email Validation</title>
+</head>
+
+<body>
+
+    <h2>Email Validation</h2>
+
+    <form onsubmit="return validateEmail()">
+
+        <label>Enter Email:</label>
+        <input type="text" id="email">
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <script>
+        function validateEmail() {
+
+            let email = document.getElementById("email").value;
+
+            let pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (pattern.test(email)) {
+                document.getElementById("message").innerText =
+                    "Valid Email";
+                return false;
+            }
+            else {
+                document.getElementById("message").innerText =
+                    "Invalid Email";
+                return false;
+            }
+        }
+    </script>
+
+</body>
+
+</html>
